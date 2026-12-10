@@ -1,6 +1,12 @@
 # Bank Ledger API — Java 17 & Spring Boot
 
-API REST transaccional para gestión de cuentas bancarias, depósitos y transferencias con libro contable inmutable (*ledger*), diseñada con arquitectura por capas, control de concurrencia sin *deadlocks*, idempotencia y calidad verificada con JUnit 5, Mockito, JaCoCo y SonarCloud.
+[![CI](https://github.com/lisandro-flores/bank-ledger-api/actions/workflows/ci.yml/badge.svg)](https://github.com/lisandro-flores/bank-ledger-api/actions/workflows/ci.yml)
+![Java 17](https://img.shields.io/badge/Java-17-orange?logo=openjdk)
+![Spring Boot 4.0](https://img.shields.io/badge/Spring%20Boot-4.0-6DB33F?logo=springboot)
+![JaCoCo Gate](https://img.shields.io/badge/JaCoCo%20Gate-%E2%89%A580%25-brightgreen)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+API REST transaccional para gestión de cuentas bancarias, depósitos y transferencias con libro contable inmutable (*ledger*), diseñada con arquitectura por capas, control de concurrencia sin *deadlocks*, idempotencia y calidad verificada con JUnit 5, Mockito y JaCoCo.
 
 ## Stack técnico
 
@@ -85,9 +91,10 @@ curl -s -X POST http://localhost:8080/api/v1/transfers \
   }'
 ```
 
-## Conexión con SonarCloud
+## Conexión con SonarCloud *(opcional — pendiente de `SONAR_TOKEN`)*
 
-1. Sube este repositorio a GitHub como `lisandro-flores/bank-ledger-api`.
-2. Inicia sesión en [sonarcloud.io](https://sonarcloud.io/) con GitHub, importa el repositorio y desactiva *Automatic Analysis* (para usar CI-based analysis con cobertura JaCoCo).
-3. Copia el token generado y agrégalo en GitHub → **Settings → Secrets and variables → Actions → New repository secret** con nombre `SONAR_TOKEN`.
-4. En el siguiente push a `main`, GitHub Actions ejecutará `./mvnw verify` y enviará el análisis + cobertura JaCoCo a SonarCloud automáticamente.
+El workflow de CI ya incluye el paso de análisis estático y está preparado para ejecutarse en cuanto se configure el token:
+
+1. Inicia sesión en [sonarcloud.io](https://sonarcloud.io/) con GitHub, importa `lisandro-flores/bank-ledger-api` y desactiva *Automatic Analysis* (para usar CI-based analysis con cobertura JaCoCo).
+2. Copia el token generado y agrégalo en GitHub → **Settings → Secrets and variables → Actions → New repository secret** con nombre `SONAR_TOKEN`.
+3. En el siguiente push a `main`, GitHub Actions ejecutará `./mvnw verify` y enviará el análisis + cobertura JaCoCo a SonarCloud automáticamente (mientras `SONAR_TOKEN` no esté definido, el paso se omite sin fallar el CI).
