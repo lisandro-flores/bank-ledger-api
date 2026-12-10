@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bank-ledger-postgres
+    environment:
+      POSTGRES_DB: bank_ledger
+      POSTGRES_USER: ${DB_USERNAME:-bank_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-bank_pass}
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-bank_user} -d bank_ledger"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - bank_ledger_pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: bank-ledger-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/bank_ledger
+      DB_USERNAME: ${DB_USERNAME:-bank_user}
+      DB_PASSWORD: ${DB_PASSWORD:-bank_pass}
+    ports:
+      - "8080:8080"
+
+volumes:
+  bank_ledger_pgdata:
