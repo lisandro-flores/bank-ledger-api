@@ -32,7 +32,11 @@ jobs:
           path: target/site/jacoco/
 
       - name: SonarCloud static analysis
-        if: ${{ secrets.SONAR_TOKEN != '' }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: ./mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+        run: |
+          if [ -n "$SONAR_TOKEN" ]; then
+            ./mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          else
+            echo "SONAR_TOKEN secret not configured; skipping SonarCloud upload."
+          fi
